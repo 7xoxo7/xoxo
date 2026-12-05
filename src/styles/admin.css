@@ -1,0 +1,130 @@
+/* Admin dashboard layout — uses tokens.css, base.css and ui.css.
+   No new colours: everything derives from the existing Yola design tokens. */
+
+/* ---- Shell (sidebar + main) ---- */
+.adm-shell { display: flex; min-height: 100dvh; }
+
+.adm-sidebar { width: 260px; height: 100dvh; position: sticky; top: 0; display: flex; flex-direction: column;
+  background: var(--surface); border-inline-end: 1px solid var(--border); padding: 20px 14px; gap: 8px; }
+.adm-sidebar-top { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.adm-sidebar-bottom { display: flex; flex-direction: column; gap: 2px; padding-top: 8px; border-top: 1px solid var(--border); }
+
+.adm-main { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--bg); }
+.adm-content { flex: 1; padding: clamp(16px, 3vw, 32px); max-width: 1200px; width: 100%; margin-inline: auto; }
+
+/* ---- Logo ---- */
+.adm-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); padding: 4px 8px; margin-bottom: 12px; }
+.adm-logo:hover { text-decoration: none; }
+.adm-logo-mark { width: 36px; height: 36px; border-radius: 10px; background: var(--oasis); flex: none;
+  box-shadow: inset 0 -8px 0 -5px var(--saffron); }
+.adm-logo-text { display: flex; flex-direction: column; }
+.adm-logo-name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; line-height: 1.2; }
+.adm-logo-label { font-size: var(--fs-xs); color: var(--text-3); font-weight: 500; }
+
+/* ---- Nav ---- */
+.adm-nav { display: flex; flex-direction: column; gap: 2px; }
+.adm-nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--r-md);
+  color: var(--text-2); font-weight: 500; font-size: var(--fs-sm); border: 0; background: none; width: 100%;
+  text-align: start; text-decoration: none; transition: background var(--t-fast), color var(--t-fast); cursor: pointer; }
+.adm-nav-item:hover { background: var(--fill-2); color: var(--text); text-decoration: none; }
+.adm-nav-item.is-active { background: var(--oasis-soft); color: var(--oasis-strong); font-weight: 600; }
+
+/* ---- Header (mobile only on wide screens) ---- */
+.adm-header { display: flex; align-items: center; gap: 12px; padding: 12px clamp(16px, 3vw, 32px);
+  border-bottom: 1px solid var(--border); background: var(--surface); }
+.adm-menu-btn { display: none; }
+.adm-header-user { display: flex; align-items: center; gap: 8px; }
+.adm-header-name { font-weight: 600; font-size: var(--fs-sm); }
+
+/* ---- Page titles ---- */
+.adm-page-title { font-size: var(--fs-2xl); font-weight: 700; margin: 0; }
+
+/* ---- Loading ---- */
+.adm-loading { display: grid; place-items: center; min-height: 160px; }
+
+/* ---- Stat cards ---- */
+.adm-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.adm-stat { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+.adm-stat-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.adm-stat-text { display: flex; flex-direction: column; gap: 2px; }
+.adm-stat-value { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-2xl); line-height: 1.1; }
+.adm-stat-label { font-size: var(--fs-sm); color: var(--text-2); font-weight: 500; }
+
+/* ---- Card sections ---- */
+.adm-card-section { overflow: hidden; }
+.adm-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+
+/* ---- Mini list (inside cards) ---- */
+.adm-mini-list { display: flex; flex-direction: column; }
+.adm-mini-row { display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+  border-bottom: 1px solid var(--fill-2); }
+.adm-mini-row:last-child { border-bottom: 0; }
+
+/* ---- Data table ---- */
+.adm-table-wrap { overflow-x: auto; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.adm-table th { text-align: start; padding: 10px 20px; font-weight: 600; color: var(--text-2);
+  font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .04em;
+  border-bottom: 1px solid var(--border); white-space: nowrap; }
+.adm-table td { padding: 12px 20px; border-bottom: 1px solid var(--fill-2); vertical-align: middle; }
+.adm-table tbody tr:hover { background: var(--fill-2); }
+.adm-table tbody tr:last-child td { border-bottom: 0; }
+
+/* ---- Pagination ---- */
+.adm-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 20px; border-top: 1px solid var(--border); }
+.adm-pagination-btns { display: flex; align-items: center; gap: 8px; }
+.adm-pagination-page { font-size: var(--fs-sm); color: var(--text-2); font-weight: 500; min-width: 48px; text-align: center; }
+.adm-pagination-info { white-space: nowrap; }
+
+/* ---- Admin cards ---- */
+.adm-admin-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+
+/* ---- Role select ---- */
+.adm-role-select { border: 1px solid var(--border-input); border-radius: var(--r-sm); padding: 6px 10px;
+  background: var(--surface); font-size: var(--fs-sm); font-weight: 500; color: var(--text); }
+
+/* ---- Event dot ---- */
+.adm-event-dot { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+
+/* ---- Links ---- */
+.adm-link { color: var(--link); text-decoration: none; font-weight: 500; }
+.adm-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- Login page ---- */
+.adm-login-wrap { min-height: 100dvh; display: grid; place-items: center; padding: 20px; background: var(--bg); }
+.adm-login-card { width: 100%; max-width: 400px; padding: 32px; }
+.adm-login-header { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-bottom: 24px; }
+.adm-login-header h1 { font-size: var(--fs-2xl); }
+.adm-login-footer { text-align: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+
+/* ---- Mobile sidebar ---- */
+.adm-sidebar-overlay { display: none; }
+
+@media (max-width: 860px) {
+  .adm-sidebar-wrap { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+  .adm-sidebar-wrap .adm-sidebar { transform: translateX(100%); transition: transform var(--t-med) var(--ease); pointer-events: auto; }
+  [dir="ltr"] .adm-sidebar-wrap .adm-sidebar { transform: translateX(-100%); }
+  .adm-sidebar-wrap.is-open .adm-sidebar { transform: translateX(0); }
+  .adm-sidebar-overlay { display: block; position: absolute; inset: 0; background: var(--overlay); pointer-events: auto; z-index: -1; animation: fade var(--t-med); }
+  .adm-sidebar-wrap:not(.is-open) .adm-sidebar-overlay { display: none; }
+  .adm-menu-btn { display: grid; }
+}
+
+@media (max-width: 640px) {
+  .adm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adm-stat { padding: 14px 16px; }
+  .adm-stat-value { font-size: var(--fs-xl); }
+
+  .grid.c2 { grid-template-columns: minmax(0, 1fr); }
+
+  .adm-table th, .adm-table td { padding: 10px 14px; }
+  .adm-mini-row { padding: 10px 14px; }
+  .adm-card-head { padding: 12px 14px; }
+  .adm-pagination { padding: 10px 14px; flex-wrap: wrap; }
+}
+
+@media (max-width: 420px) {
+  .adm-stats { grid-template-columns: minmax(0, 1fr); }
+}
