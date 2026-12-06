@@ -1,6 +1,13 @@
 /* Admin Dashboard — Oasis Lines v3 design language.
    Builds on tokens.css · base.css · ui.css. No new colours. */
 
+/* Page-level: night navy background prevents white flash during load */
+html { background: var(--night, #19204A); }
+.boot { background: var(--night, #19204A) !important; }
+.boot-name { color: #fff !important; }
+.boot-bar { background: rgba(255,255,255,.12) !important; }
+.boot-bar span { background: var(--oasis, #0B7A85) !important; }
+
 /* ---- Shell ---- */
 .adm-shell { display: flex; min-height: 100dvh; }
 
