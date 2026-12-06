@@ -26,7 +26,7 @@ export function LoginPage({ onLogin }) {
   return h('div', { class: 'adm-login-wrap' },
     h('div', { class: 'adm-login-card card' },
       h('div', { class: 'adm-login-header' },
-        h('div', { class: 'adm-logo-mark', style: 'width:48px;height:48px;border-radius:14px' }),
+        h('div', { class: 'adm-logo-mark' }),
         h('h1', null, t('login.title')),
         h('p', { class: 'muted' }, t('login.subtitle')),
       ),
